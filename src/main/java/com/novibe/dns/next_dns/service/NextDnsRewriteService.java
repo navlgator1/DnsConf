@@ -37,18 +37,18 @@ public class NextDnsRewriteService {
 
 for (RewriteDto existingRewrite : existingRewrites) {
             String domain = existingRewrite.name();
+            String oldIp = existingRewrite.content();
             if (excludeRedirectCheckService.shouldExclude(domain)) {
                 ignoredIds.add(existingRewrite.id());
                 newRewriteRequests.remove(domain);
                 continue;
             }
-            outdatedIds.add(existingRewrite.id());
-        }
-        newRewriteRequests.keySet().removeIf(excludeRedirectCheckService::shouldExclude);
-
-        if (!outdatedIds.isEmpty()) {
-            Log.io("Removing %s outdated rewrites from NextDNS".formatted(outdatedIds.size()));
-            nextDnsRewriteClient.deleteRewritesByIds(outdatedIds);
+            CreateRewriteDto request = newRewriteRequests.get(domain);
+            if (nonNull(request) && !request.content().equals(oldIp)) {
+                outdatedIds.add(existingRewrite.id());
+            } else {
+                newRewriteRequests.remove(domain);
+            }
         }
         if (!ignoredIds.isEmpty()) {
             Log.io("Removing %s excluded rewrites from NextDNS".formatted(ignoredIds.size()));
