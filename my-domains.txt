@@ -19,5 +19,9 @@
 1.1.1.1 cdn.usefathom.com
 1.1.1.1 robinfrontend-pa.googleapis.com
 1.1.1.1 proactivebackend-pa.googleapis.com
+1.1.1.1 idtech.services
+1.1.1.1 bethesda.net
+1.1.1.1 zenimax.com
+1.1.1.1 bethsoft.com
 
 
