@@ -19,4 +19,7 @@
 1.1.1.1 cdn.usefathom.com
 1.1.1.1 robinfrontend-pa.googleapis.com
 1.1.1.1 proactivebackend-pa.googleapis.com
-
+1.1.1.1 optimizationguide-pa.googleapis.com
+1.1.1.1 clientservices.googleapis.com
+1.1.1.1 generativelanguage.googleapis.com
+1.1.1.1 jnn-pa.googleapis.com
